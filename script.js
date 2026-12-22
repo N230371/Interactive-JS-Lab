@@ -60,21 +60,21 @@ const scopeOutput = document.getElementById("scopeOutput");
 scopeBtn.addEventListener("click", function () {
   // execute the scope demonstration
   displayGlobalScope();
-  calculateBill();
-  cart();
+  demonstrateFunctionScope();
+  demonstrateLexicalScope();
 
   // display result
   scopeOutput.innerHTML = `
     <h3>Variable Demostration</h3>
     <p>Canteen Name: ${canteenName}</p>
     <p>Quantity: ${quantity}</p>
-    <p>Price: ${price}</p>
+    <p>Price: ₹${price}</p>
 
     <h3>Scope Demostration:</h3>
     <p>Global Scope: ${globalCanteenName}</p>
-    <p>Function Scope: 120</p>
-    <p>Block Scope: Discount 10, Gst 5</p>
-    <p>Lexical Scope: Cart Total 130</p>
+    <p>Function Scope: ₹120</p>
+    <p>Block Scope: Discount 10%, Gst 5%</p>
+    <p>Lexical Scope: Cart Total ₹130</p>
     `;
 });
 
@@ -114,7 +114,7 @@ declarationBtn.addEventListener("click", function () {
   let result = calculateTotal(80, 2);
   declarationOutput.innerHTML = `
     <p>Food Item: Veg Fried Rice</p>
-    <p>Price: 80</p>
+    <p>Price: ₹80</p>
     <p>Quantity: 2</p>
     <strong>Total: ${result}</strong>
     `;
@@ -137,8 +137,8 @@ const expressionOutput = document.getElementById("expressionOutput");
 expressionBtn.addEventListener("click", function () {
   let gst = calculateGST(500);
   expressionOutput.innerHTML = `
-    <p>Bill Amount: 500</p>
-    <p>GST Rate: 5</p>
+    <p>Bill Amount: ₹500</p>
+    <p>GST Rate: 5%</p>
     <strong>GST Amount: ${gst}</strong>
     `;
 
@@ -161,7 +161,7 @@ arrowBtn.addEventListener("click", function () {
   let discount = calculateDiscount(500);
 
   arrowOutput.innerHTML = `
-        <p>Bill Amount: 500</p>
+        <p>Bill Amount: ₹500</p>
         <p>Discount Rate 10%</p>
         <strong>Discount Amount: ${discount}</strong>
         `;
@@ -604,8 +604,8 @@ function displayCart() {
     cartItem.innerHTML = `
          <div>
                 <strong>${item.name}</strong>
-                <p>${item.price}/- × ${item.quantity}
-                = ${itemSubtotal}/-</p>
+                <p>₹ ${item.price} × ${item.quantity}
+                = ₹${itemSubtotal}</p>
             </div>
 
             <div class="cart-actions">
