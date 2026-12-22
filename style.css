@@ -36,7 +36,7 @@ button {
   transition: all 0.3s ease;
 
   &:hover {
-    transform: translateY(-4px) scale(1.2);
+    transform:  scale(1.1);
   }
 }
 
@@ -66,4 +66,21 @@ code {
 .scope-card,
 .variable-card {
   padding: 1.2rem;
+}
+nav {
+  display: flex;
+  /* flex-direction: column; */
+  gap: 1.2rem;
+
+  & a {
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: #051937;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #008793;
+      transform: scale(1.1);
+    }
+  }
 }

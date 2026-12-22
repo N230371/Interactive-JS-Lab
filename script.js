@@ -15,56 +15,56 @@ console.log("Updated quantity: ", quantity);
 
 // 3. const
 const price = 90;
-console.log("price: ", price)
+console.log("price: ", price);
 
 //---Scope
 
 // 1. global scope
-const globalCanteenName = " Rgukt"
+const globalCanteenName = " Rgukt";
 function displayGlobalScope() {
-    console.log("Global Scope: ", globalCanteenName)
+  console.log("Global Scope: ", globalCanteenName);
 }
 
 displayGlobalScope();
 
 // 2. function scope
 function calculateBill() {
-    let Amount = 120;
-    console.log("Function Scope: ", Amount)
+  let Amount = 120;
+  console.log("Function Scope: ", Amount);
 }
 calculateBill();
 // console.log(Amount) //!ReferenceError
 
 // 3. Block Scope
 if (true) {
-    let discount = 10;
-    const gst = 5
-    console.log("Block Scope - discount:", discount)
-    console.log("block scope - gst: ", gst)
+  let discount = 10;
+  const gst = 5;
+  console.log("Block Scope - discount:", discount);
+  console.log("block scope - gst: ", gst);
 }
 
 // 4. lexical scope
 function cart() {
-    let cartTotal = 130;
-    function displayTotal() {
-        console.log("Lexical Scope: ",cartTotal)
-    }
-    displayTotal()
+  let cartTotal = 130;
+  function displayTotal() {
+    console.log("Lexical Scope: ", cartTotal);
+  }
+  displayTotal();
 }
 cart();
 
-// Buttons 
-const scopeBtn = document.getElementById("scopeBtn")
-const scopeOutput = document.getElementById("scopeOutput")
+// Buttons
+const scopeBtn = document.getElementById("scopeBtn");
+const scopeOutput = document.getElementById("scopeOutput");
 
 scopeBtn.addEventListener("click", function () {
-    // execute the scope demonstration
-    displayGlobalScope()
-    calculateBill()
-    cart()
+  // execute the scope demonstration
+  displayGlobalScope();
+  calculateBill();
+  cart();
 
-    // display result
-    scopeOutput.innerHTML = `
+  // display result
+  scopeOutput.innerHTML = `
     <h3>Variable Demostration</h3>
     <p>Canteen Name: ${canteenName}</p>
     <p>Quantity: ${quantity}</p>
@@ -76,4 +76,182 @@ scopeBtn.addEventListener("click", function () {
     <p>Block Scope: Discount 10, Gst 5</p>
     <p>Lexical Scope: Cart Total 130</p>
     `;
+});
+
+//* -- Functions
+
+// 1. function declaration
+function calculateTotal(price, quantity) {
+  let total = price * quantity;
+  return total;
+}
+
+// calling the function
+let billAmount = calculateTotal(80, 2);
+console.log("total bill: ", billAmount);
+
+// -- function with parameter without parameter with return value without return
+// function calculateTotal(price, quantity) {
+//   return price * quantity;
+// }
+
+function welcome() {
+  console.log("Welcome to RGUKT Canteen");
+}
+
+function getTotal() {
+  return 160;
+}
+
+function showOrderMessage() {
+  console.log("Order placed successfully");
+}
+
+const declarationBtn = document.getElementById("declarationBtn");
+const declarationOutput = document.getElementById("declarationOutput");
+
+declarationBtn.addEventListener("click", function () {
+  let result = calculateTotal(80, 2);
+  declarationOutput.innerHTML = `
+    <p>Food Item: Veg Fried Rice</p>
+    <p>Price: 80</p>
+    <p>Quantity: 2</p>
+    <strong>Total: ${result}</strong>
+    `;
+
+  console.log("Function Declaration: ", result);
+});
+
+// 2. function expression
+const calculateGST = function (amount) {
+  let gst = amount * 0.05;
+  return gst;
+};
+
+let gstAmount = calculateGST(500);
+console.log("GST amount: ", gstAmount);
+
+const expressionBtn = document.getElementById("expressionBtn");
+const expressionOutput = document.getElementById("expressionOutput");
+
+expressionBtn.addEventListener("click", function () {
+  let gst = calculateGST(500);
+  expressionOutput.innerHTML = `
+    <p>Bill Amount: 500</p>
+    <p>GST Rate: 5</p>
+    <strong>GST Amount: ${gst}</strong>
+    `;
+
+  console.log("Function EXpression: ", gst);
+});
+
+// 3. arrow function
+const calculateDiscount = (amount) => {
+  return amount * 0.1;
+};
+
+let discountAmount = calculateDiscount(500);
+
+console.log("Discount: ", discountAmount);
+
+const arrowBtn = document.getElementById("arrowBtn");
+const arrowOutput = document.getElementById("arrowOutput");
+
+arrowBtn.addEventListener("click", function () {
+  let discount = calculateDiscount(500);
+
+  arrowOutput.innerHTML = `
+        <p>Bill Amount: 500</p>
+        <p>Discount Rate 10%</p>
+        <strong>Discount Amount: ${discount}</strong>
+        `;
+
+  console.log("Arrow Function: ", discount);
+});
+
+// 4. anonymous function
+const anonymousBtn = document.getElementById("anonymousBtn");
+const anonymousOutput = document.getElementById("anonymousOutput");
+
+anonymousBtn.addEventListener("click", function () {
+    anonymousOutput.innerHTML = `
+    <p>Welcome to Rgukt Canteen!</p>
+    <strong>Anonymous function executed successfully.</strong>
+    `;
+
+    console.log("Anonymous Function: Button Clicked");
+});
+
+// 5. IIFE
+(
+  function () {
+    console.log("Campus Canteen Application Initialized");
+
+    const iifeOutput = document.getElementById("iifeOutput");
+
+    if (iifeOutput) {
+      iifeOutput.textContent = "Canteen application initialized successfully!";
+    }
+  }
+)();
+
+const iifeBtn = document.getElementById("iifeBtn");
+
+iifeBtn.addEventListener("click", function () {
+  // An IIFE inside the click callback
+  (function () {
+    const message = "Canteen initialized again!";
+
+    document.getElementById("iifeOutput").textContent = message;
+
+    console.log("IIFE:", message);
+  })();
+});
+
+// function based on parameters
+function addNumbers(a, b) {
+  return a + b;
+}
+
+function welcomeStudent() {
+  return "Welcome to RGUKT Canteen!";
+}
+
+function calculateSquare(number) {
+  return number * number;
+}
+
+function displayOrderMessage() {
+  console.log("Your order is placed successfully!");
+}
+
+const parameterBtn = document.getElementById("parameterBtn");
+
+const parameterOutput = document.getElementById("parameterOutput");
+
+parameterBtn.addEventListener("click", function () {
+  let sum = addNumbers(10, 20);
+
+  let message = welcomeStudent();
+
+  let square = calculateSquare(5);
+
+  displayOrderMessage();
+
+  parameterOutput.innerHTML = `
+        <p>With Parameters: 10 + 20 = ${sum}</p>
+
+        <p>Without Parameters: ${message}</p>
+
+        <p>With Return Value: 5 × 5 = ${square}</p>
+
+        <p>Without Return Value:
+        Check the browser console.</p>
+    `;
+
+  console.log("With Parameters:", sum);
+
+  console.log("Without Parameters:", message);
+
+  console.log("With Return Value:", square);
 });

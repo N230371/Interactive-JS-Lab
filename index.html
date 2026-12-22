@@ -84,64 +84,262 @@
                         </code></pre>
             </div>
           </div>
-
         </div>
-
 
         <!-- 2.scope -->
-         <div class="concept-box">
-            <h3>2. Types of Scope</h3>
+        <div class="concept-box">
+          <h3>2. Types of Scope</h3>
 
-            <div class="scope-container">
-                <div class="scope-card">
-                <h4>Global Scope</h4>
-                <p>
-                    A variable declared outside functions
-                    and blocks can be accessed throughout
-                    its accessible script scope.
-                </p>
+          <div class="scope-container">
+            <div class="scope-card">
+              <h4>Global Scope</h4>
+              <p>
+                A variable declared outside functions and blocks can be accessed
+                throughout its accessible script scope.
+              </p>
             </div>
 
             <div class="scope-card">
-                <h4>Function Scope</h4>
-                <p>
-                    Variables declared inside a function
-                    can be accessed within that function.
-                </p>
+              <h4>Function Scope</h4>
+              <p>
+                Variables declared inside a function can be accessed within that
+                function.
+              </p>
             </div>
 
             <div class="scope-card">
-                <h4>Block Scope</h4>
-                <p>
-                    Variables declared using let and const
-                    inside a block are accessible within it.
-                </p>
+              <h4>Block Scope</h4>
+              <p>
+                Variables declared using let and const inside a block are
+                accessible within it.
+              </p>
             </div>
 
             <div class="scope-card">
-                <h4>Lexical Scope</h4>
-                <p>
-                    An inner function can access variables
-                    declared in its outer function.
-                </p>
+              <h4>Lexical Scope</h4>
+              <p>
+                An inner function can access variables declared in its outer
+                function.
+              </p>
             </div>
-
-            </div>
-         </div>
-
-         <!-- practical demonstration -->
-          <div class="concept-box">
-            <h3>3. practical Demonstration</h3>
-         <button type="button" id="scopeBtn">Explore Variable Scope</button>
-
-         <div id="scopeOutput">
-            <p>
-                Click the button to view the results.
-            </p>
-        </div>
           </div>
+        </div>
+
+        <!-- practical demonstration -->
+        <div class="concept-box">
+          <h3>3. practical Demonstration</h3>
+          <button type="button" id="scopeBtn">Explore Variable Scope</button>
+
+          <div id="scopeOutput">
+            <p>Click the button to view the results.</p>
+          </div>
+        </div>
       </section>
       <!-- ========== End 1. Variables and scopeSection ========== -->
+
+      <!-- ========== Start 2. javascript function Section ========== -->
+      <section id="functions">
+        <h2>JavaScript Functions</h2>
+
+        <!-- 1. FUNCTION DECLARATION -->
+        <div class="concept-box">
+          <h3>1. Function Declaration</h3>
+
+          <p>
+            A function declaration defines a named function using the function
+            keyword.
+          </p>
+
+          <pre><code>
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+        </code></pre>
+
+          <p>
+            Example: Calculate the total price of food items in the canteen.
+          </p>
+
+          <button type="button" id="declarationBtn">
+            Execute Function Declaration
+          </button>
+          <div id="declarationOutput" aria-live="polite">
+            Result will appear here.
+          </div>
+        </div>
+
+        <!-- 2. FUNCTION EXPRESSION -->
+        <div class="concept-box">
+          <h3>2. Function Expression</h3>
+
+          <p>A function expression stores a function inside a variable.</p>
+
+          <pre><code>
+const calculateGST = function(amount) {
+    return amount * 0.05;
+};
+        </code></pre>
+
+          <p>Example: Calculate 5% GST on the food bill.</p>
+
+          <div id="expressionOutput" aria-live="polite">
+            Result will appear here.
+          </div>
+
+          <button type="button" id="expressionBtn">
+            Execute Function Expression
+          </button>
+        </div>
+
+        <!-- 3. ARROW FUNCTION -->
+        <div class="concept-box">
+          <h3>3. Arrow Function</h3>
+
+          <p>
+            An arrow function provides a shorter syntax for writing functions.
+          </p>
+
+          <pre><code>
+const calculateDiscount = (amount) => {
+    return amount * 0.10;
+};
+        </code></pre>
+
+          <p>Example: Calculate a 10% discount on the total bill.</p>
+
+          <div id="arrowOutput" aria-live="polite">
+            Result will appear here.
+          </div>
+
+          <button type="button" id="arrowBtn">Execute Arrow Function</button>
+        </div>
+
+        <!-- 4. ANONYMOUS FUNCTION -->
+        <div class="concept-box">
+          <h3>4. Anonymous Function</h3>
+
+          <p>
+            An anonymous function is a function without a name. It can be used
+            as an event callback.
+          </p>
+
+          <pre><code>
+button.addEventListener("click", function() {
+    console.log("Button clicked");
+});
+        </code></pre>
+
+          <p>Example: Execute a function when the user clicks the button.</p>
+
+          <div id="anonymousOutput" aria-live="polite">
+            Click the button to see the result.
+          </div>
+
+          <button type="button" id="anonymousBtn">
+            Execute Anonymous Function
+          </button>
+        </div>
+
+        <!-- 5. IIFE -->
+        <div class="concept-box">
+          <h3>5. Immediately Invoked Function Expression (IIFE)</h3>
+
+          <p>
+            An IIFE is a function that executes immediately after it is defined.
+          </p>
+
+          <pre><code>
+(function() {
+    console.log("Canteen initialized");
+})();
+        </code></pre>
+
+          <p>Example: Initialize the canteen application.</p>
+
+          <div id="iifeOutput">Application initialization status.</div>
+
+          <button type="button" id="iifeBtn">Execute IIFE</button>
+        </div>
+
+        <!-- 6. FUNCTION PARAMETERS AND RETURN VALUES -->
+        <div class="concept-box">
+          <h3>6. Functions Based on Parameters and Return Values</h3>
+
+          <p>
+            Functions can be classified based on whether they accept parameters
+            and whether they return values.
+          </p>
+
+          <div class="scope-container">
+            <div class="scope-card">
+              <h4>With Parameters</h4>
+
+              <p>Accepts input values from the caller.</p>
+
+              <pre><code>
+function add(a, b) {
+    return a + b;
+}
+                </code></pre>
+            </div>
+
+            <div class="scope-card">
+              <h4>Without Parameters</h4>
+
+              <p>Does not accept input values.</p>
+
+              <pre><code>
+function welcome() {
+    console.log("Welcome!");
+}
+                </code></pre>
+            </div>
+
+            <div class="scope-card">
+              <h4>With Return Value</h4>
+
+              <p>Sends a result back to the caller.</p>
+
+              <pre><code>
+function square(n) {
+    return n * n;
+}
+                </code></pre>
+            </div>
+
+            <div class="scope-card">
+              <h4>Without Return Value</h4>
+
+              <p>
+                Performs an operation without explicitly returning a result.
+              </p>
+
+              <pre><code>
+function showMessage() {
+    console.log("Order placed");
+}
+                </code></pre>
+            </div>
+          </div>
+
+          <div id="parameterOutput" aria-live="polite">
+            Results will appear here.
+          </div>
+
+          <button type="button" id="parameterBtn">
+            Demonstrate Parameters & Return Values
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== End 2. javascript function Section ========== -->
+
+      <!-- ========== Start javascript events Section ========== -->
+      <section id="events">
+        <h2>JavaScript Events</h2>
+      </section>
+      <!-- ========== End javascript events Section ========== -->
+      
     </main>
   </body>
 </html>
