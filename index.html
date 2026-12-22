@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Js Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Campus Canteen</div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#variables">Variables & Scope</a>
+        <a href="#functions">Functions</a>
+        <a href="#events">Events</a>
+        <a href="#triggers">Event Triggers</a>
+        <a href="#popups">Popup Boxes</a>
+        <a href="#menu">Food Menu</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- home section -->
+      <section id="home">
+        <h1>Welcome to Campus Canteen</h1>
+        <p>Your favourite food, just a click away!</p>
+        <p>
+          Explore our menu, add delicious food to your cart and enjoy a simple
+          ordering experience.
+        </p>
+        <a href="#menu">Explore Food Menu</a>
+      </section>
+
+      <!-- ========== Start 1. Variables and scopeSection ========== -->
+      <section id="Variables">
+        <h2>JavaScript Variables and Scope.</h2>
+        <!-- 1.variables -->
+        <div class="concept-box">
+          <h3>1.Types of Variables</h3>
+          <p>
+            JavaScript provides three main keywords to declare variables: var,
+            let, const.
+          </p>
+
+          <div class="variable-container">
+            <!-- var -->
+            <div class="variable-card">
+              <h4>var</h4>
+              <p>
+                Function-scoped or globally scoped. Allows reassignment and
+                redeclaration.
+              </p>
+              <pre><code>
+                            var canteenName = "RGUKT";
+                            var canteenName = "Campus Canteen";
+                        </code></pre>
+            </div>
+
+            <!-- let -->
+            <div class="variable-card">
+              <h4>let</h4>
+              <p>
+                Block-scoped variable. Allows reassignment but not redeclaration
+                in the same scope.
+              </p>
+              <pre><code>
+                            let quantity = 2;
+                            quantity = 3;
+                        </code></pre>
+            </div>
+
+            <!-- const -->
+            <div class="variable-card">
+              <h4>const</h4>
+              <p>
+                Block-scoped variable. Doesn't Allows reassignment and
+                redeclaration.
+              </p>
+              <pre><code>
+                           const price = 80;
+                        </code></pre>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- 2.scope -->
+         <div class="concept-box">
+            <h3>2. Types of Scope</h3>
+
+            <div class="scope-container">
+                <div class="scope-card">
+                <h4>Global Scope</h4>
+                <p>
+                    A variable declared outside functions
+                    and blocks can be accessed throughout
+                    its accessible script scope.
+                </p>
+            </div>
+
+            <div class="scope-card">
+                <h4>Function Scope</h4>
+                <p>
+                    Variables declared inside a function
+                    can be accessed within that function.
+                </p>
+            </div>
+
+            <div class="scope-card">
+                <h4>Block Scope</h4>
+                <p>
+                    Variables declared using let and const
+                    inside a block are accessible within it.
+                </p>
+            </div>
+
+            <div class="scope-card">
+                <h4>Lexical Scope</h4>
+                <p>
+                    An inner function can access variables
+                    declared in its outer function.
+                </p>
+            </div>
+
+            </div>
+         </div>
+
+         <!-- practical demonstration -->
+          <div class="concept-box">
+            <h3>3. practical Demonstration</h3>
+         <button type="button" id="scopeBtn">Explore Variable Scope</button>
+
+         <div id="scopeOutput">
+            <p>
+                Click the button to view the results.
+            </p>
+        </div>
+          </div>
+      </section>
+      <!-- ========== End 1. Variables and scopeSection ========== -->
+    </main>
+  </body>
+</html>

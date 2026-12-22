@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Smooch+Sans:wght@100..900&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  /* background: black; */
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  padding: 1rem 5rem;
+  line-height: 1.5;
+}
+button {
+  padding: 1rem 1.3rem;
+  border-radius: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border: 0.02px solid black;
+  color: aliceblue;
+
+  background: linear-gradient(
+    to top right,
+    #051937 20%,
+    #004d7a 30%,
+    #008793 50%,
+    #00bf72 60%,
+    #a8eb12
+  );
+
+  font-family: "Smooch Sans", sans-serif;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.2);
+  }
+}
+
+h3 {
+  font-size: 2.5rem;
+  font-family: "Smooch Sans", sans-serif;
+
+  margin-bottom: 1.2rem;
+}
+
+h4 {
+  font-size: 2rem;
+}
+
+p {
+  font-size: 1.8rem;
+}
+
+code {
+  font-size: 1.5rem;
+}
+
+.concept-box {
+  margin-top: 1rem;
+}
+
+.scope-card,
+.variable-card {
+  padding: 1.2rem;
+}
