@@ -28,11 +28,11 @@ function displayGlobalScope() {
 displayGlobalScope();
 
 // 2. function scope
-function calculateBill() {
+function demonstrateFunctionScope() {
   let Amount = 120;
   console.log("Function Scope: ", Amount);
 }
-calculateBill();
+demonstrateFunctionScope();
 // console.log(Amount) //!ReferenceError
 
 // 3. Block Scope
@@ -44,14 +44,14 @@ if (true) {
 }
 
 // 4. lexical scope
-function cart() {
+function demonstrateLexicalScope() {
   let cartTotal = 130;
   function displayTotal() {
     console.log("Lexical Scope: ", cartTotal);
   }
   displayTotal();
 }
-cart();
+demonstrateLexicalScope();
 
 // Buttons
 const scopeBtn = document.getElementById("scopeBtn");
@@ -542,4 +542,190 @@ promptBtn.addEventListener("click", function () {
     popupOutput.textContent = "Welcome, " + customerName + "!";
     alert("Welcome to RGUKT Canteen, " + customerName + "!");
   }
+});
+
+//* --- shopping cart
+
+const addToCartButtons = document.querySelectorAll(".add-to-cart");
+
+const cartItems = document.getElementById("cartItems");
+
+const subtotalElement = document.getElementById("subtotal");
+const gstElement = document.getElementById("gst");
+const discountElement = document.getElementById("discount");
+const grandTotalElement = document.getElementById("grandTotal");
+
+const placeOrderBtn = document.getElementById("placeOrderBtn");
+const orderOutput = document.getElementById("orderOutput");
+
+// empty cart
+let cart = [];
+
+// add to cart
+addToCartButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const foodName = button.dataset.name;
+    const foodPrice = Number(button.dataset.price);
+
+    // whether already exist
+    const existingItem = cart.find(function (item) {
+      return item.name === foodName;
+    });
+
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({
+        name: foodName,
+        price: foodPrice,
+        quantity: 1,
+      });
+    }
+
+    displayCart();
+  });
+});
+
+// display cart
+function displayCart() {
+  cartItems.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = "<p> Your cart is empty.</p>";
+  }
+
+  cart.forEach(function (item, index) {
+    const itemSubtotal = item.price * item.quantity;
+
+    const cartItem = document.createElement("div");
+
+    cartItem.className = "cart-item";
+
+    cartItem.innerHTML = `
+         <div>
+                <strong>${item.name}</strong>
+                <p>${item.price}/- × ${item.quantity}
+                = ${itemSubtotal}/-</p>
+            </div>
+
+            <div class="cart-actions">
+
+                <button class="decrease-btn"
+                    data-index="${index}">−</button>
+
+                <span>${item.quantity}</span>
+
+                <button class="increase-btn"
+                    data-index="${index}">+</button>
+
+                <button class="remove-item"
+                    data-index="${index}">Remove</button>
+
+            </div>`;
+
+    cartItems.appendChild(cartItem);
+  });
+
+  calculateBill();
+}
+
+// increase, decrese and remove quantity
+cartItems.addEventListener("click", function (event) {
+  const index = Number(event.target.dataset.index);
+
+  if (event.target.classList.contains("increase-btn")) {
+    cart[index].quantity++;
+  } else if (event.target.classList.contains("decrease-btn")) {
+    cart[index].quantity--;
+
+    if (cart[index].quantity <= 0) {
+      cart.splice(index, 1);
+    }
+  } else if (event.target.classList.contains("remove-item")) {
+    cart.splice(index, 1);
+  }
+
+  displayCart();
+});
+
+// subtotal calculation
+function calculateSubtotal() {
+  let subtotal = 0;
+
+  cart.forEach(function (item) {
+    subtotal += item.price * item.quantity;
+  });
+
+  return subtotal;
+}
+
+// gst
+function calculateCartGST(subtotal) {
+  return subtotal * 0.05;
+}
+
+// discount
+const calculateDiscountt = (subtotal) => {
+  return subtotal >= 500 ? subtotal * 0.1 : 0;
+};
+
+function calculateBill() {
+  const subtotal = calculateSubtotal();
+
+  const gst = calculateCartGST(subtotal);
+
+  const discount = calculateDiscountt(subtotal);
+
+  const grandTotal = subtotal + gst - discount;
+
+  subtotalElement.textContent = subtotal.toFixed(2);
+
+  gstElement.textContent = gst.toFixed(2);
+
+  discountElement.textContent = discount.toFixed(2);
+
+  grandTotalElement.textContent = grandTotal.toFixed(2);
+}
+
+// place order
+placeOrderBtn.addEventListener("click", function () {
+  if (cart.length === 0) {
+    alert("Your cart is empty! Please add food items.");
+
+    return;
+  }
+
+  const confirmOrder = confirm("Are you sure you want to place this order?");
+
+  if (!confirmOrder) {
+    orderOutput.textContent = "Order cancelled.";
+
+    return;
+  }
+
+  const customerName = prompt("Enter your name:");
+
+  if (customerName === null || customerName.trim() === "") {
+    alert("Please enter a valid name. Order not placed.");
+
+    return;
+  }
+
+  const finalAmount = grandTotalElement.textContent;
+
+  alert(
+    "Thank you, " +
+      customerName.trim() +
+      "! Your order has been placed successfully.",
+  );
+
+  orderOutput.textContent =
+    "Thank you, " +
+    customerName.trim() +
+    "! Your final bill is ₹" +
+    finalAmount;
+
+  cart = [];
+
+  displayCart();
 });
