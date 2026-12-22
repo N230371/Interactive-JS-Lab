@@ -35,7 +35,7 @@
       </section>
 
       <!-- ========== Start 1. Variables and scopeSection ========== -->
-      <section id="Variables">
+      <section id="variables">
         <h2>JavaScript Variables and Scope.</h2>
         <!-- 1.variables -->
         <div class="concept-box">
@@ -337,9 +337,84 @@ function showMessage() {
       <!-- ========== Start javascript events Section ========== -->
       <section id="events">
         <h2>JavaScript Events</h2>
+        <!-- 1. mouse Events -->
+        <div class="event-card">
+          <h3>1. Mouse Events</h3>
+          <p>Try interacting with the food card below.</p>
+          <div id="mouseFoodCard" class="food-card">
+            <h3>Veg Fried Rice</h3>
+            <p>Price: 80/-</p>
+            <p>Interact with this card using mouse.</p>
+          </div>
+
+          <p id="mouseOutput">Mouse event output appears here.</p>
+          <button type="button" id="testMouseBtn">Test Mouse Events</button>
+        </div>
+
+        <!-- 2. keyboard events -->
+        <div class="event-card">
+          <h3>2. Keyboard Events</h3>
+          <p>Try something in the search box.</p>
+          <input
+            type="text"
+            id="foodSearch"
+            placeholder="Search food Items..."
+          />
+          <p id="keyboardOutput">Press a key to see the event.</p>
+          <button type="button" id="testKeyboardBtn">
+            Test Keyboard Events
+          </button>
+        </div>
+
+        <!-- 3. form events -->
+        <div class="event-card">
+          <h3>3. Form Events</h3>
+          <form id="orderForm">
+            <label for="customerName">Customer Name:</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Enter your name"
+              required
+            />
+
+            <label for="foodQuantityInput">Food quantity:</label>
+            <input
+              type="number"
+              id="foodQuantityInput"
+              min="1"
+              value="1"
+              required
+            />
+
+            <label for="foodCategory">foodCategory:</label>
+            <select id="foodCategory">
+              <option value="">Select Category</option>
+              <option value="South Indian">South Indian</option>
+              <option value="North Indian">North Indian</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+
+            <button type="submit">Place Test Order</button>
+          </form>
+
+          <p id="formOutput">Form event output appears here.</p>
+
+          <button type="button" id="testFormBtn">Test Form Events</button>
+        </div>
+
+        <!-- window and document events -->
+        <div class="event-card">
+          <h3>4. Window and Document Events</h3>
+          <p id="pageOutput">Page information appears here.</p>
+
+          <p id="scrollOutput">Scroll position: 0</p>
+
+          <button type="button" id="testWindowBtn">Test Window Events</button>
+        </div>
       </section>
       <!-- ========== End javascript events Section ========== -->
-      
     </main>
   </body>
 </html>

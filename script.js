@@ -174,26 +174,24 @@ const anonymousBtn = document.getElementById("anonymousBtn");
 const anonymousOutput = document.getElementById("anonymousOutput");
 
 anonymousBtn.addEventListener("click", function () {
-    anonymousOutput.innerHTML = `
+  anonymousOutput.innerHTML = `
     <p>Welcome to Rgukt Canteen!</p>
     <strong>Anonymous function executed successfully.</strong>
     `;
 
-    console.log("Anonymous Function: Button Clicked");
+  console.log("Anonymous Function: Button Clicked");
 });
 
 // 5. IIFE
-(
-  function () {
-    console.log("Campus Canteen Application Initialized");
+(function () {
+  console.log("Campus Canteen Application Initialized");
 
-    const iifeOutput = document.getElementById("iifeOutput");
+  const iifeOutput = document.getElementById("iifeOutput");
 
-    if (iifeOutput) {
-      iifeOutput.textContent = "Canteen application initialized successfully!";
-    }
+  if (iifeOutput) {
+    iifeOutput.textContent = "Canteen application initialized successfully!";
   }
-)();
+})();
 
 const iifeBtn = document.getElementById("iifeBtn");
 
@@ -254,4 +252,175 @@ parameterBtn.addEventListener("click", function () {
   console.log("Without Parameters:", message);
 
   console.log("With Return Value:", square);
+});
+
+//*--- Events
+const mouseFoodCard = document.getElementById("mouseFoodCard");
+const mouseOutput = document.getElementById("mouseOutput");
+
+// click
+mouseFoodCard.addEventListener("click", function () {
+  mouseOutput.textContent = "Food card clicked!";
+});
+
+// double click
+mouseFoodCard.addEventListener("dblclick", function () {
+  mouseOutput.textContent = "Veg Fried Rice - Price: 80/-";
+});
+
+// mouse over
+mouseFoodCard.addEventListener("mouseover", function () {
+  mouseFoodCard.style.backgroundColor = "lightYellow";
+  mouseOutput.textContent = "Mouse entered the food card.";
+});
+
+// mouse out
+mouseFoodCard.addEventListener("mouseout", function () {
+  mouseFoodCard.style.backgroundColor = "";
+  mouseOutput.textContent = " Mouse Left the food card.";
+});
+
+// mouse down
+mouseFoodCard.addEventListener("mousedown", function () {
+  mouseOutput.textContent = "MOuse button pressed!!";
+});
+
+// mouse up
+mouseFoodCard.addEventListener("mouseup", function () {
+  mouseOutput.textContent = "Mouse button released!";
+});
+
+// mouse move
+mouseFoodCard.addEventListener("mousemove", function (event) {
+  mouseOutput.textContent = `Mouse position: X = ${event.offsetX}, Y = ${event.offsetY}`;
+});
+// test btn
+const testMouseBtn = document.getElementById("testMouseBtn");
+testMouseBtn.addEventListener("click", function () {
+  mouseOutput.textContent =
+    "Try click, double-click, hover and mover the food card.";
+});
+
+//--- keyboard events
+const foodSearch = document.getElementById("foodSearch");
+
+const keyboardOutput = document.getElementById("keyboardOutput");
+
+// keydown
+foodSearch.addEventListener("keydown", function (event) {
+  keyboardOutput.textContent = `Key pressed: ${event.key}`;
+});
+
+// keyup
+foodSearch.addEventListener("keyup", function (event) {
+  keyboardOutput.textContent = `Key released: ${event.key}`;
+
+  console.log("Search text:", foodSearch.value);
+});
+// test
+const testKeyboardBtn = document.getElementById("testKeyboardBtn");
+
+testKeyboardBtn.addEventListener("click", function () {
+  keyboardOutput.textContent =
+    "Click inside the search box and press any keyboard key.";
+});
+
+// ----- Form Events
+const orderForm = document.getElementById("orderForm");
+
+const customerName = document.getElementById("customerName");
+
+const foodQuantityInput = document.getElementById("foodQuantityInput");
+
+const foodCategory = document.getElementById("foodCategory");
+
+const formOutput = document.getElementById("formOutput");
+
+// input event
+customerName.addEventListener("input", function () {
+  formOutput.textContent = `Customer name: ${customerName.value}`;
+});
+
+// change event
+foodCategory.addEventListener("change", function () {
+  formOutput.textContent = `Selected category: ${foodCategory.value}`;
+});
+
+// focus event
+customerName.addEventListener("focus", function () {
+  customerName.style.backgroundColor = "lightyellow";
+
+  formOutput.textContent = "Customer name field is active.";
+});
+
+// blur event
+customerName.addEventListener("blur", function () {
+  customerName.style.backgroundColor = "white";
+
+  if (customerName.value.trim() === "") {
+    formOutput.textContent = "Please enter your name.";
+  } else {
+    formOutput.textContent = "Customer name entered successfully.";
+  }
+});
+
+// submit event
+orderForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = customerName.value.trim();
+  const quantity = Number(foodQuantityInput.value);
+  const category = foodCategory.value;
+
+  formOutput.innerHTML = `
+        <h4>Test Order Details</h4>
+        <p>Customer: ${name}</p>
+        <p>Quantity: ${quantity}</p>
+        <p>Category: ${category}</p>
+        <strong>Order submitted successfully!</strong>
+    `;
+
+  console.log("Form submitted successfully.");
+});
+
+// test
+const testFormBtn = document.getElementById("testFormBtn");
+
+testFormBtn.addEventListener("click", function () {
+  formOutput.textContent =
+    "Try typing, changing the category, focusing, blurring and submitting the form.";
+});
+
+// ----- window events
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("HTML document is ready.");
+
+  document.getElementById("pageOutput").textContent =
+    "HTML document loaded successfully.";
+});
+
+// load
+window.addEventListener("load", function () {
+  console.log("All page resources have loaded.");
+});
+
+// resize
+window.addEventListener("resize", function () {
+  document.getElementById("pageOutput").textContent =
+    `Window width: ${window.innerWidth}px,
+         Window height: ${window.innerHeight}px`;
+});
+
+// scroll
+window.addEventListener("scroll", function () {
+  document.getElementById("scrollOutput").textContent =
+    `Scroll position: ${window.scrollY}px`;
+});
+
+// test
+const testWindowBtn = document.getElementById("testWindowBtn");
+
+testWindowBtn.addEventListener("click", function () {
+  document.getElementById("pageOutput").textContent =
+    "Resize your browser or scroll the page to test window events.";
 });
