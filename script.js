@@ -424,3 +424,122 @@ testWindowBtn.addEventListener("click", function () {
   document.getElementById("pageOutput").textContent =
     "Resize your browser or scroll the page to test window events.";
 });
+
+//* ---- Event Handling
+// inline
+function showInlineMessage() {
+  alert("Welcome to RGUKT Canteen!");
+}
+
+// dom event prop
+const domEventBtn = document.getElementById("domEventBtn");
+const eventHandlingOutput = document.getElementById("eventHandlingOutput");
+
+domEventBtn.onclick = function () {
+  eventHandlingOutput.textContent =
+    "Order button clicked using DOM event property!";
+};
+
+// addEventListener
+const listenerDemoBtn = document.getElementById("listenerDemoBtn");
+
+function showListenerMessage() {
+  eventHandlingOutput.textContent = "Event listener is working!";
+}
+
+listenerDemoBtn.addEventListener("click", showListenerMessage);
+
+// removeEventListener
+const removeListenerBtn = document.getElementById("removeListenerBtn");
+
+removeListenerBtn.addEventListener("click", function () {
+  listenerDemoBtn.removeEventListener("click", showListenerMessage);
+
+  eventHandlingOutput.textContent = "Event listener has been removed!";
+});
+
+// programmatically trigger click()
+const cartEventBtn = document.getElementById("cartEventBtn");
+const autoAddBtn = document.getElementById("autoAddBtn");
+
+cartEventBtn.addEventListener("click", function () {
+  eventHandlingOutput.textContent = "Food item added to cart!";
+});
+
+autoAddBtn.addEventListener("click", function () {
+  cartEventBtn.click();
+});
+
+// dispatch event
+const triggerEventBtn = document.getElementById("triggerEventBtn");
+
+// Listen for the itemAdded event
+cartEventBtn.addEventListener("itemAdded", function () {
+  eventHandlingOutput.textContent = "Cart updated using dispatchEvent()!";
+});
+
+// Trigger the event
+triggerEventBtn.addEventListener("click", function () {
+  const itemEvent = new Event("itemAdded");
+
+  cartEventBtn.dispatchEvent(itemEvent);
+});
+
+// custom Event
+const customEventBtn = document.getElementById("customEventBtn");
+
+// Listen for the custom event
+document.addEventListener("orderPlaced", function (event) {
+  eventHandlingOutput.textContent = `Order ID: ${event.detail.orderId} | Status: ${event.detail.status}`;
+});
+
+// Generate the custom event
+customEventBtn.addEventListener("click", function () {
+  const orderEvent = new CustomEvent("orderPlaced", {
+    detail: {
+      orderId: 101,
+      status: "Success",
+    },
+  });
+
+  document.dispatchEvent(orderEvent);
+});
+
+//* ----------popup boxes
+
+const alertBtn = document.getElementById("alertBtn");
+const confirmBtn = document.getElementById("confirmBtn");
+const promptBtn = document.getElementById("promptBtn");
+const popupOutput = document.getElementById("popupOutput");
+
+// alert
+alertBtn.addEventListener("click", function () {
+  alert("Welcome to RGUKT Campus Canteen!");
+  popupOutput.textContent = "Welcome message displayed.";
+});
+
+// confirm box
+confirmBtn.addEventListener("click", function () {
+  let result = confirm("Are you sure you want to place your order?");
+
+  if (result) {
+    popupOutput.textContent = "Your order has been confirmed!";
+    alert("Order confirmed successfully!");
+  } else {
+    popupOutput.textContent = "You cancelled the order.";
+  }
+});
+
+// prompt box
+promptBtn.addEventListener("click", function () {
+  let customerName = prompt("Please enter your name:");
+
+  if (customerName === null) {
+    popupOutput.textContent = "You cancelled the name entry.";
+  } else if (customerName.trim() === "") {
+    popupOutput.textContent = "Please enter a valid name.";
+  } else {
+    popupOutput.textContent = "Welcome, " + customerName + "!";
+    alert("Welcome to RGUKT Canteen, " + customerName + "!");
+  }
+});

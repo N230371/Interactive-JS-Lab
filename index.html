@@ -415,6 +415,93 @@ function showMessage() {
         </div>
       </section>
       <!-- ========== End javascript events Section ========== -->
+
+      <!-- ========== Start event handling Section ========== -->
+      <section id="triggers">
+        <h3>JavaScript Evetn Triggers and Event Handling</h3>
+
+        <div class="event-playground">
+          <!-- inline -->
+          <div class="event-box">
+            <h3>1. Inline Event Handling</h3>
+            <button onclick="showInlineMessage()">Click Me</button>
+          </div>
+
+          <!-- dome event property -->
+          <div class="event-box">
+            <h3>2. DOM Event Property</h3>
+            <button id="domEventBtn">Place Order</button>
+          </div>
+
+          <!-- add eventlistener -->
+          <div class="event-box">
+            <h3>3. addEventListener()</h3>
+
+            <button id="listenerDemoBtn">Test Event Listener</button>
+          </div>
+
+          <!-- removeEventListener -->
+          <div class="event-box">
+            <h3>4. removeEventListener()</h3>
+
+            <button id="removeListenerBtn">Remove Event Listener</button>
+          </div>
+
+          <!-- Programmatic click -->
+          <div class="event-box">
+            <h3>5. Programmatic click()</h3>
+
+            <button id="cartEventBtn">Add Food to Cart</button>
+
+            <button id="autoAddBtn">Auto Add to Cart</button>
+          </div>
+
+          <!-- dispatchEvent -->
+          <div class="event-box">
+            <h3>6. dispatchEvent()</h3>
+
+            <button id="triggerEventBtn">Trigger Event</button>
+          </div>
+
+          <!-- Custom Event -->
+          <div class="event-box">
+            <h3>7. Custom Events</h3>
+
+            <button id="customEventBtn">Generate Custom Event</button>
+          </div>
+
+          <div id="eventHandlingOutput">Event results will appear here.</div>
+        </div>
+      </section>
+      <!-- ========== End event handling Section ========== -->
+
+      <!-- ========== Start popup Section ========== -->
+      <section id="popups">
+        <h3>JavaScript Popup Boxes</h3>
+
+        <div class="popup-container">
+          <div class="popup-card">
+            <h3>Alert Box</h3>
+            <p>Display a simple welcome message.</p>
+            <button id="alertBtn">Show Alert</button>
+          </div>
+
+          <div class="popup-card">
+            <h3>Confirm Box</h3>
+            <p>Ask the customer to confirm an order.</p>
+            <button id="confirmBtn">Confirm Order</button>
+          </div>
+
+          <div class="popup-card">
+            <h3>Prompt Box</h3>
+            <p>Ask the customer to enter their name.</p>
+            <button id="promptBtn">Enter Name</button>
+          </div>
+        </div>
+
+        <p id="popupOutput"></p>
+      </section>
+      <!-- ========== End popup Section ========== -->
     </main>
   </body>
 </html>
