@@ -729,3 +729,24 @@ placeOrderBtn.addEventListener("click", function () {
 
   displayCart();
 });
+
+// typewriter.js
+const typewriter = new Typewriter("#typewriter", {
+  loop: true,
+  delay: 75,
+  deleteSpeed:45.
+});
+
+typewriter
+  .typeString("Campus Canteen")
+  .pauseFor(2000)
+  .deleteAll()
+  .typeString("Fresh Food")
+  .pause(2000)
+  .deleteAll()
+  .typeString("Quick Orders")
+  .pauseFor(2000)
+  .deleteAll()
+  .typeString("Happy Moments")
+  .pauseFor(2000)
+  .deleteAll().start()
