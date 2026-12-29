@@ -7,11 +7,14 @@
 
     <link rel="stylesheet" href="./style.css" />
 
-  <!-- Typewriter.js -->
-<script src="https://unpkg.com/typewriter-effect@2.21.0/dist/core.js"></script>
+    <!-- Typewriter.js -->
+    <script src="https://unpkg.com/typewriter-effect@2.21.0/dist/core.js"></script>
 
-<!-- GSAP -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Vanilla Tilt.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -99,7 +102,7 @@
           <h3>2. Types of Scope</h3>
 
           <div class="scope-container">
-            <div class="scope-card">
+            <div class="scope-card" data-tilt>
               <h4>Global Scope</h4>
               <p>
                 A variable declared outside functions and blocks can be accessed
@@ -107,7 +110,7 @@
               </p>
             </div>
 
-            <div class="scope-card">
+            <div class="scope-card" data-tilt>
               <h4>Function Scope</h4>
               <p>
                 Variables declared inside a function can be accessed within that
@@ -115,7 +118,7 @@
               </p>
             </div>
 
-            <div class="scope-card">
+            <div class="scope-card" data-tilt>
               <h4>Block Scope</h4>
               <p>
                 Variables declared using let and const inside a block are
@@ -123,7 +126,7 @@
               </p>
             </div>
 
-            <div class="scope-card">
+            <div class="scope-card" data-tilt>
               <h4>Lexical Scope</h4>
               <p>
                 An inner function can access variables declared in its outer
@@ -573,7 +576,7 @@ function showMessage() {
           <p>Subtotal: ₹<span id="subtotal">0</span></p>
 
           <p>GST (5%): ₹<span id="gst">0</span></p>
-          
+
           <p>Discount: ₹<span id="discount">0</span></p>
 
           <h3>Total: ₹<span id="grandTotal">0</span></h3>

@@ -783,16 +783,16 @@ if (!reduceMotion) {
     opacity: 0,
     duration: 0.8,
     delay: 0.7,
-    stagger: 0.2,
+    // stagger: 0.2,
   });
 
   // Home button animation
   gsap.from("#home a", {
     y: 15,
-    // opacity:1,
+    // opacity:0,
     duration: 0.8,
-    delay: 0.7,
-    stagger: 0.2,
+    delay: 1,
+    // stagger: 0.2,
   });
 
   // Scroll reveal animation
@@ -849,3 +849,13 @@ if (!reduceMotion) {
     });
   });
 }
+
+//* vanilla tilt
+VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+  max: 12,
+  speed: 400,
+  glare: true,
+  "max-glare": 0.2,
+  scale: 1.03,
+  perspective: 1000,
+});
