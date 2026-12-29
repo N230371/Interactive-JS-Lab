@@ -730,11 +730,11 @@ placeOrderBtn.addEventListener("click", function () {
   displayCart();
 });
 
-// typewriter.js
+//* typewriter.js
 const typewriter = new Typewriter("#typewriter", {
   loop: true,
   delay: 75,
-  deleteSpeed:45.
+  deleteSpeed: 45,
 });
 
 typewriter
@@ -749,4 +749,103 @@ typewriter
   .deleteAll()
   .typeString("Happy Moments")
   .pauseFor(2000)
-  .deleteAll().start()
+  .deleteAll()
+  .start();
+
+//* gsap
+
+// Check reduced motion preference
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!reduceMotion) {
+  // Header animation
+  gsap.from("header", {
+    y: -60,
+    opacity: 0,
+    duration: 1,
+    ease: "power3.out",
+  });
+
+  // Home heading animation
+  gsap.from("#home h1", {
+    y: 40,
+    opacity: 0,
+    duration: 1,
+    delay: 0.3,
+    ease: "power3.out",
+  });
+
+  // Home paragraph animation
+  gsap.from("#home p", {
+    y: 25,
+    opacity: 0,
+    duration: 0.8,
+    delay: 0.7,
+    stagger: 0.2,
+  });
+
+  // Home button animation
+  gsap.from("#home a", {
+    y: 15,
+    // opacity:1,
+    duration: 0.8,
+    delay: 0.7,
+    stagger: 0.2,
+  });
+
+  // Scroll reveal animation
+  const animatedElements = document.querySelectorAll(
+    ".concept-box, .event-card, .event-box, .popup-card, .food-item",
+  );
+
+  gsap.set(animatedElements, {
+    opacity: 0,
+    // scale:0.7,
+    y: 40,
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          gsap.to(entry.target, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+          });
+
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+    },
+  );
+
+  animatedElements.forEach((element) => {
+    observer.observe(element);
+  });
+
+  // Button hover animation
+  document.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("mouseenter", () => {
+      gsap.to(button, {
+        scale: 1.05,
+        duration: 0.2,
+        ease: "power1.out",
+      });
+    });
+
+    button.addEventListener("mouseleave", () => {
+      gsap.to(button, {
+        scale: 1,
+        duration: 0.2,
+        ease: "power1.out",
+      });
+    });
+  });
+}
